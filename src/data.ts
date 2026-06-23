@@ -1,5 +1,5 @@
 export interface SeriesPoint {
-  date: string; // dd.MM.yyyy
+  date: string;
   value: number;
 }
 

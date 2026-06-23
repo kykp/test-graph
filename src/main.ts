@@ -37,12 +37,11 @@ function buildOption(data: ChartData): EChartsOption {
       axisLabel: { show: false },
       splitLine: { show: false },
     },
-    // Four independent y-axes, all hidden (axis chrome is drawn by the frame)
     yAxis: [
-      { type: "value", show: false, scale: true }, // cost
-      { type: "value", show: false, scale: true, min: 0, max: 5 }, // cpa
-      { type: "value", show: false, scale: true }, // roi
-      { type: "value", show: false, scale: true }, // conversions
+      { type: "value", show: false, scale: true },
+      { type: "value", show: false, scale: true, min: 0, max: 5 },
+      { type: "value", show: false, scale: true },
+      { type: "value", show: false, scale: true },
     ],
     tooltip: {
       trigger: "axis",

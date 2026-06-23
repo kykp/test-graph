@@ -1,77 +1,89 @@
-# Multi-series chart (area · bar · spline · line)
+# Multi-series chart
 
-Reproduction of a combined chart that renders **4 independent time-series** on a single canvas:
+Combined chart that renders **4 independent time-series** on one canvas:
 
-| Series           | Type    | Visual                            |
-|------------------|---------|-----------------------------------|
-| `cost`           | area    | soft yellow filled spline         |
-| `cpa`            | bar     | small blue columns                |
-| `roi`            | spline  | thick smooth green line           |
-| `conversions`    | line    | sharp magenta polyline + squares  |
+| Series         | Type   | Visual                            |
+|----------------|--------|-----------------------------------|
+| `cost`         | area   | soft yellow filled spline         |
+| `cpa`          | bar    | small blue columns                |
+| `roi`          | spline | thick smooth green line           |
+| `conversions`  | line   | sharp magenta polyline + squares  |
 
-Each series sits on its **own hidden y-axis**, so wildly different scales (percent, dollars, counts) coexist without distorting one another. A unified tooltip displays the date and every series' value at the hovered x-tick.
+Each series has its own hidden y-axis, so percentages, dollars and counts can share the canvas without interfering. A single tooltip shows the date and every value at the hovered x-tick.
 
-Built with [Vite](https://vitejs.dev/) + [TypeScript](https://www.typescriptlang.org/) + [Apache ECharts](https://echarts.apache.org/).
+Stack: [Vite](https://vitejs.dev/) + [TypeScript](https://www.typescriptlang.org/) + [Apache ECharts](https://echarts.apache.org/).
+
+## Requirements
+
+- Node.js 18+ (Node 20 LTS recommended)
+- npm 9+
 
 ## Run locally
 
 ```bash
+git clone git@github.com:kykp/test-graph.git
+cd test-graph
 npm install
 npm run dev
 ```
 
-Open the printed URL (usually <http://localhost:5173>).
+Then open the URL printed by Vite (default: <http://localhost:5173>).
 
 ## Build for production
 
 ```bash
-npm run build
-npm run preview
+npm run build      # type-check + bundle into ./dist
+npm run preview    # serve the built bundle locally
 ```
 
-## Plug in your own 4 series
+## Initialise with your own 4 series
 
-The chart is initialised from a single `ChartData` object:
+The chart is driven by a single `ChartData` object passed to `renderChart`.
 
 ```ts
-import { renderChart } from "./src";
+import { renderChart, type ChartData } from "./src";
 
-const data = {
+const data: ChartData = {
   cost: [
     { date: "07.06.2026", value: 0 },
     { date: "08.06.2026", value: 12.4 },
-    // ...one entry per x-tick
+    { date: "09.06.2026", value: 28.7 },
+    { date: "10.06.2026", value: 41.2 },
+    { date: "11.06.2026", value: 50.1 },
+    { date: "12.06.2026", value: 44.36 },
+    { date: "13.06.2026", value: 55.65 },
+    { date: "14.06.2026", value: 62.9 },
   ],
-  cpa:         [/* { date, value }, ... */],
-  roi:         [/* { date, value }, ... */],
-  conversions: [/* { date, value }, ... */],
+  cpa:         [/* same shape: { date, value } */],
+  roi:         [/* same shape */],
+  conversions: [/* same shape */],
 };
 
 const el = document.getElementById("chart")!;
 renderChart(el, data);
 ```
 
-Rules of thumb:
+Rules:
 
-1. **All four arrays must have the same length** and the same `date` values in the same order — they share the x-axis.
+1. All four arrays must have the same length and the same `date` values in the same order — they share the x-axis.
 2. `date` is rendered as-is in the tooltip header, so format it the way you want it displayed (e.g. `"13.06.2026"`).
-3. Numeric `value`s can be any range — each series gets its own y-axis, so a `roi` of `161.47` and a `cpa` of `1.23` are both fine.
+3. Numeric `value`s can be any range — each series has its own y-axis.
 
-The default sample lives in [`src/data.ts`](src/data.ts) — replace it (or pass your own object to `renderChart`) to point the chart at real data.
+The default sample lives in `src/data.ts`. Replace it (or pass your own object to `renderChart`) to render real data.
 
-## File map
+## Project layout
 
 ```
-index.html        – page chrome (pink frame, "Tdy" axis stub, pencil button)
-src/style.css     – frame + tooltip styling
-src/main.ts       – ECharts option builder + renderChart()
-src/data.ts       – ChartData type and a sample dataset
-src/index.ts      – public re-exports
+index.html        page chrome (frame, "Tdy" axis stub, pencil button)
+src/style.css     frame and tooltip styling
+src/main.ts       ECharts option builder + renderChart()
+src/data.ts       ChartData type and the sample dataset
+src/index.ts      public re-exports
 ```
 
-## Customising visuals
+## Customising colours
 
-Colours are centralised at the top of `src/main.ts`:
+Colours live at the top of `src/main.ts`:
 
 ```ts
 const colors = {
@@ -83,4 +95,4 @@ const colors = {
 };
 ```
 
-Tooltip markup is plain HTML produced in the `tooltip.formatter`; styles live in `src/style.css` under `.chart-tooltip*`.
+Tooltip markup is plain HTML produced by `tooltip.formatter`; styles live in `src/style.css` under the `.chart-tooltip*` selectors.
