@@ -1,0 +1,19 @@
+{
+  "name": "multi-series-chart",
+  "version": "1.0.0",
+  "description": "Combined area / spline / line / bar chart for 4 time-series.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "echarts": "^5.5.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.3",
+    "vite": "^5.4.0"
+  }
+}
